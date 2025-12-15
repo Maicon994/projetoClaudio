@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastrar Pagamento</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+    <div id="header-container"></div>
+
+    <div id="caixa-lista">
+        <h2 style="text-align:center;">Cadastrar Pagamento</h2>
+
+        <div class="caixa">
+            <label for="nomeFornecedor">Fornecedor:</label> <br>
+            <input type="text" id="nomeFornecedor">
+            <br><br>
+
+            <label for="item">Item / Descrição:</label> <br>
+            <input type="text" id="item">
+            <br><br>
+
+            <label for="valor">Valor (R$):</label> <br>
+            <input type="number" id="valor" step="0.01" min="0">
+            <br><br>
+
+            <label for="dataCompra">Data da Compra:</label> <br>
+            <input type="date" id="dataCompra">
+            <br><br>
+
+            <label for="dataVencimento">Data de Vencimento:</label> <br>
+            <input type="date" id="dataVencimento">
+            <br><br>
+
+            <label for="juros">
+                Juros (% ao dia) — OPCIONAL (padrão 0,5%):
+            </label> <br>
+            <input type="number" id="juros" step="0.01" min="0" placeholder="Ex: 0.5">
+            <br><br>
+
+            <button id="btnEnviar">Salvar</button>
+        </div>
+    </div>
+
+    <!-- JS específico de pagamentos -->
+    <script src="./../js/pagamentos.js" type="module"></script>
+
+    <!-- Header -->
+    <script>
+        document.addEventListener("DOMContentLoaded", async function () {
+            const response = await fetch('../componentes/header.html');
+            const headerHTML = await response.text();
+            document.getElementById('header-container').innerHTML = headerHTML;
+        });
+    </script>
+</body>
+</html>

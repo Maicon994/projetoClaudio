@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Listar Pagamentos</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+    <div id="header-container"></div>
+
+    <div id="caixa">
+        <div id="listagem-container">
+            <h2 class="titulos">Listar Pagamentos</h2>
+            <div id="listar-pagamentos"></div>
+        </div>
+    </div>
+
+
+    <div id="modal-pagamento" class="modal hidden">
+        <div class="modal-content">
+            <br>
+            <br>
+            <h3>Pagar Conta</h3>
+
+            <label>Forma de pagamento:</label>
+            <select id="formaPagamento">
+                <option value="dinheiro">Dinheiro</option>
+                <option value="cartao">Cartão</option>
+                <option value="parcelado">Parcelado</option>
+            </select>
+
+            <br><br>
+
+            <label>Total de parcelas (máx 6):</label>
+            <input type="number" id="totalParcelas" min="1" max="6" value="1">
+
+            <br><br>
+
+            <label>Parcelas a pagar agora:</label>
+            <input type="number" id="parcelasPagas" min="1" value="1">
+
+            <br><br>
+
+            <label>Data do pagamento:</label>
+            <input type="date" id="dataPagamento">
+
+            <hr>
+
+            <p><strong>Valor original:</strong> R$ <span id="valorOriginal">0.00</span></p>
+            <p><strong>Juros:</strong> R$ <span id="valorJuros">0.00</span></p>
+            <p><strong>Pago agora:</strong> R$ <span id="valorPago">0.00</span></p>
+            <p><strong>Restante:</strong> R$ <span id="valorRestante">0.00</span></p>
+
+            <br>
+
+            <button id="confirmarPagamento">Confirmar Pagamento</button>
+            <button id="fecharModal">Cancelar</button>
+        </div>
+    </div>
+
+    <script type="module" src="../js/listarPagamentos.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", async () => {
+            const response = await fetch('../componentes/header.html')
+            document.getElementById('header-container').innerHTML = await response.text()
+        })
+    </script>
+</body>
+</html>

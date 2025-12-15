@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Listar Recebimentos</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+    <div id="header-container"></div>
+
+    <div id="caixa">
+        <h2 class="titulos">Listar Recebimentos</h2>
+        <div id="listar-recebimentos"></div>
+    </div>
+
+    <!-- OVERLAY -->
+    <div id="overlay" class="hidden"></div>
+
+    <!-- MODAL -->
+    <div id="modal-pagamento" class="modal hidden">
+        <div class="modal-content">
+            <h3>Pagar Recebimento</h3>
+
+            <label>Forma de pagamento</label>
+            <select id="formaPagamento">
+                <option value="dinheiro">Dinheiro</option>
+                <option value="cartao">Cartão</option>
+                <option value="parcelado">Parcelado</option>
+            </select>
+
+            <label>Total de parcelas (1 a 6)</label>
+            <input type="number" id="totalParcelas" min="1" max="6" value="1">
+
+            <label>Parcelas a pagar agora</label>
+            <input type="number" id="parcelasPagas" min="1" value="1">
+
+            <label>Data do pagamento</label>
+            <input type="date" id="dataPagamento">
+
+            <hr>
+
+            <p><strong>Valor original:</strong> R$ <span id="valorOriginal">0.00</span></p>
+            <p><strong>Juros:</strong> R$ <span id="valorJuros">0.00</span></p>
+            <p><strong>Pago agora:</strong> R$ <span id="valorPago">0.00</span></p>
+            <p id="linhaRestante"><strong>Falta pagar:</strong> R$ <span id="valorRestante">0.00</span></p>
+
+            <div class="modal-botoes">
+                <button id="confirmarPagamento">Confirmar</button>
+                <button id="fecharModal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="../js/listarRecebimentos.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", async () => {
+            const r = await fetch('../componentes/header.html')
+            document.getElementById('header-container').innerHTML = await r.text()
+        })
+    </script>
+</body>
+</html>
