@@ -1,0 +1,19 @@
+<body>
+    <div id="header-container"></div>
+
+    <div id="caixa">
+        <h2>Bem-vindo @claudio1234!! <br>
+            <br>
+             O que gostaria de realizar hoje? :)</h2>
+    </div>
+
+    <script src="../scripts/scripts.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", async function () {
+            const response = await fetch('../componentes/header.html');
+            const headerHTML = await response.text();
+            document.getElementById('header-container').innerHTML = headerHTML;
+        });
+    </script>
+</body>
